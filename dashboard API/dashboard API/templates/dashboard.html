@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="sidebar">
+    <h2>Dashboard AI</h2>
+    <div class="menu-section">Análises de Risco</div>
+    <button class="nav-btn active" data-target="credito">Risco de Crédito</button>
+    <button class="nav-btn" data-target="distribuicao_risco">Distribuição de Risco</button>
+    
+    <div class="menu-section">Comercial & Preço</div>
+    <button class="nav-btn" data-target="preco">Sensibilidade a Preço</button>
+    <button class="nav-btn" data-target="conversao_desconto">Curva de Desconto</button>
+    <button class="nav-btn" data-target="tendencia_vendas">Tendência de Vendas</button>
+    
+    <div class="menu-section">Segmentação & Chat</div>
+    <button class="nav-btn" data-target="cluster_clinico">Cluster Clínico</button>
+    <button class="nav-btn" data-target="correlacao_genero">Correlação de Gênero</button>
+</div>
+
+    <div class="main">
+        <h1 id="painel-titulo">Painel Analítico: Risco de Crédito</h1>
+        
+        <div class="dropzone" id="dropzone">
+            <p id="dropzone-text">Arraste uma planilha (.xlsx/.csv) aqui ou clique para selecionar</p>
+            <input type="file" id="fileInput" accept=".csv, .xlsx" style="display: none;">
+        </div>
+
+        <div class="cards">
+            <div class="card">Status: <span id="status-arquivo">Nenhum arquivo enviado</span></div>
+            <div class="card">Arquivo Atual: <span id="nome-arquivo">-</span></div>
+        </div>
+
+
+        <div class="chart-container">
+            <canvas id="grafico"></canvas>
+        </div>
+
+        <div class="card" id="bloco-avaliacao">
+    <h3>Avalie o atendimento deste painel:</h3>
+
+        <div style="margin-bottom: 15px;">
+            <label for="nome-usuario" style="display: block; margin-bottom: 5px; font-size: 14px;">Seu Nome (Obrigatório):</label>
+            <input type="text" id="nome-usuario" placeholder="Digite seu nome aqui" style="padding: 8px; width: 100%; max-width: 300px; border-radius: 4px; border: 1px solid #cbd5e1; background-color: #1e293b; color: white;">
+        </div>  
+
+        <div class="estrelas">
+            <button class="btn-estrela" data-nota="1">★</button>
+            <button class="btn-estrela" data-nota="2">★</button>
+            <button class="btn-estrela" data-nota="3">★</button>
+            <button class="btn-estrela" data-nota="4">★</button>
+            <button class="btn-estrela" data-nota="5">★</button>
+        </div>
+        <p id="mensagem-feedback" style="display: none; color: #10b981; margin-top: 10px;"></p>
+        </div>
+
+</div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

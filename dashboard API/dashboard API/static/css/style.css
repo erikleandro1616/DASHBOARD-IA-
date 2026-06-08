@@ -1,0 +1,131 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0b1220;
+    color: white;
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.sidebar {
+    width: 250px;
+    background: #111827;
+    height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+    flex-shrink: 0; /* Impede a barra lateral de encolher */
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #2563eb;
+}
+
+.sidebar button {
+    width: 100%;
+    margin: 8px 0;
+    padding: 12px;
+    background: #1f2937;
+    border: none;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s;
+    box-shadow: 0 1px 3px 0 hsl(0 0% 0% / .4), 0 1px 2px -1px hsl(0 0% 0% / .3);
+}
+
+.sidebar button.active, .sidebar button:hover {
+    background: #2563eb;
+}
+
+.main {
+    flex: 1;
+    padding: 30px;
+    box-sizing: border-box;
+    overflow-y: auto; /* Permite rolagem apenas no centro se necessário */
+    height: 100vh;
+}
+
+.dropzone {
+    border: 2px dashed #2563eb;
+    padding: 40px;
+    text-align: center;
+    border-radius: 12px;
+    background: #111827;
+    cursor: pointer;
+    transition: background 0.3s, border-color 0.3s;
+}
+
+.dropzone.dragover {
+    background: #1e293b;
+    border-color: #60a5fa;
+}
+
+.cards {
+    display: flex;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.card {
+    background: #1f2937;
+    padding: 20px;
+    border-radius: 10px;
+    flex: 1;
+    font-size: 14px;
+    color: #9ca3af;
+}
+
+.card span {
+    display: block;
+    font-size: 16px;
+    color: white;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.chart-container {
+    position: relative;
+    background: #111827;
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 20px;
+    height: 400px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.menu-section {
+    font-size: 11px;
+    color: #4b5563;
+    margin: 15px 0 5px 5px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+
+
+/*---------------------------------------------------------------*/
+
+
+.estrelas {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.btn-estrela {
+    background: none;
+    border: none;
+    font-size: 30px;
+    color: #cbd5e1; /* Cor cinza padrão */
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.btn-estrela:hover,
+.btn-estrela:hover ~ .btn-estrela {
+    color: #f59e0b; /* Cor dourada ao passar o mouse */
+}

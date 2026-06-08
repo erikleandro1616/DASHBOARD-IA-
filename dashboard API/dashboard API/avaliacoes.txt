@@ -1,0 +1,4 @@
+Analise: credito | Nota: 1
+Analise: credito | Nota: 5
+Analise: distribuicao_risco | Nota: 2
+Usuário: amora | Análise: distribuicao_risco | Nota: 2
